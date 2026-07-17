@@ -1,7 +1,9 @@
 import json
-import subprocess
-import tempfile
 import os
+import subprocess
+import sys
+import tempfile
+
 from flask import Flask, request, jsonify
 
 app = Flask(__name__)
@@ -32,7 +34,7 @@ if __name__ == '__main__':
     
     try:
         result = subprocess.run(
-            ['/usr/local/bin/python', temp_path],
+            [sys.executable, temp_path],
             capture_output=True,
             text=True,
             timeout=15,
